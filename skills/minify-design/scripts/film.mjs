@@ -49,6 +49,6 @@ await browser.close();
 if (!still) {
   fs.writeFileSync(path.join(tmp, 'list.txt'), frames.map(([x, d]) => `file '${x}'\nduration ${d}`).join('\n') + `\nfile '${frames.at(-1)[0]}'\n`);
   try { execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(tmp, 'list.txt'), '-vf', `fps=${fps},format=yuv420p`, '-c:v', 'libx264', '-crf', '20', '-movflags', '+faststart', path.join(out, 'film.mp4')]);
-    if (gif) execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(out, 'film.mp4'), '-vf', 'fps=10,scale=1200:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=160[p];[b][p]paletteuse=dither=none', path.join(out, 'film.gif')]); } catch (e) { console.error(e.code === 'ENOENT' ? 'ffmpeg is not installed: images only.' : e.message); }
+    if (gif) execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(out, 'film.mp4'), '-vf', 'fps=10,scale=1200:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=256[p];[b][p]paletteuse=dither=none', path.join(out, 'film.gif')]); } catch (e) { console.error(e.code === 'ENOENT' ? 'ffmpeg is not installed: images only.' : e.message); }
 }
 fs.rmSync(tmp, { recursive: true, force: true }); console.log(`${F.screens.length} screens in ${out}`);
